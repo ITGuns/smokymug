@@ -27,15 +27,14 @@ export const RESTAURANT = {
   website: "https://www.smokymug.com",
   instagramUrl: "https://www.instagram.com/thesmokymug",
   facebookUrl: "https://www.facebook.com/thesmokymug",
-  // Dan, 24 Nov: the restaurant moved from Toast to SpotOn. Loyalty is his new link. The gift card
-  // links are "having some trouble here with my vendor ... Can launch without this info", so they
-  // stay empty (the buttons hide) until he sends them; paste them in Admin, Settings. The email-list
-  // link still pointed at the old Toast list and the SpotOn loyalty sign-up collects email, so it is
-  // empty too until Dan says which list he wants.
-  giftCardUrl: null as string | null,
-  giftCardBalanceUrl: null as string | null,
+  // Dan, 24 Nov: the restaurant moved from Toast to SpotOn; loyalty is his SpotOn link.
+  // Dan, 28 Nov: the gift card links (SecureTree), and "The loyalty signup is the same as our
+  // email marketing list. Could make a separate card 'Get our Newsletter' and point it to the
+  // same loyalty signup", so the email-list link is the loyalty link. All four are in Admin, Settings.
+  giftCardUrl: "https://smokymug.shop.securetree.com/egift-card" as string | null,
+  giftCardBalanceUrl: "https://lookup.app.securetree.com/lookup/smokymug" as string | null,
   loyaltyUrl: "https://l.spoton.com/XGR6MV" as string | null,
-  marketingSignupUrl: null as string | null,
+  marketingSignupUrl: "https://l.spoton.com/XGR6MV" as string | null,
   brunchReservationUrl: "https://host.tablesready.com/p/book/add/thesmokymug",
   // Q8 closed (Dan, 16 Nov): "Ordering Online URL". Every Order Now button follows
   // it (new tab); with no URL they fall back to /menu. Editable in Admin, Settings.
@@ -53,8 +52,10 @@ export const RESTAURANT = {
     "Early sellout possible (call ahead / follow Instagram)",
   ],
   cafeSummary: "Specialty lattes, breakfast sandwiches & burritos, housemade pastries, 7 days a week",
+  // Dan, 28 Nov, his words: the old "Texas craft barbecue Tue-Sun" contradicted the Tuesday
+  // "No Craft BBQ Menu" wording he approved.
   bbqSummary:
-    "Texas craft barbecue Tue-Sun: brisket, ribs, pulled pork; tacos, nachos, sandwiches; rotating Tex-Mex menu",
+    "Brisket, ribs, pulled pork; tacos, nachos, sandwiches; rotating Tex-Mex menu. Served Tue - Sun through various services.",
 };
 
 type HoursRow = {

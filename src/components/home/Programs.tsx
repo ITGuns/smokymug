@@ -8,9 +8,10 @@ export function Programs({ restaurant: r }: { restaurant: RestaurantInfo }) {
   const cards = [
     { href: r.giftCardUrl, title: "Buy a Gift Card", body: "e-Gift cards for client appreciation, Airbnb welcomes, birthdays and holidays.", cta: "Buy online" },
     { href: r.giftCardBalanceUrl, title: "Check Gift Card Balance", body: "Look up the remaining value on a Smoky Mug gift card.", cta: "Check balance" },
-    // 24 Nov: loyalty moved to SpotOn (Dan's link); the body is that sign-up page's own line. The old "$2 credit" was the previous program's offer.
-    { href: r.loyaltyUrl, title: "Join Loyalty", body: "Earn 1 spot for every dollar spent when you join our loyalty program.", cta: "Activate rewards" },
-    { href: r.marketingSignupUrl, title: "Join the Email List", body: "Product and event news, food photos, monthly coupons and deals.", cta: "Sign up" },
+    // 24 Nov: loyalty moved to SpotOn (Dan's link). 28 Nov: the line is Dan's own words.
+    { href: r.loyaltyUrl, title: "Join Loyalty", body: "Earn points for every dollar spent. Use points for free deliciousness.", cta: "Activate rewards" },
+    // Dan, 28 Nov: a "Get our Newsletter" card on the same SpotOn sign-up (it is his email marketing list)
+    { href: r.marketingSignupUrl, title: "Get our Newsletter", body: "Product and event news, food photos, monthly coupons and deals.", cta: "Sign up" },
   ].filter((c) => c.href);
   // Each card shows only while its link is set in Admin, Settings. With no gift card links
   // (24 Nov: Dan's new vendor links are still coming) the heading stops promising gift cards.

@@ -71,9 +71,9 @@ Rules (2 Nov):
   than the nav beside them and lost Rye's inline detail on 1x screens. Label-style
   headings (`font-label`, e.g. the menu's "Dietary key") are exempt from the
   heading rule and stay in Bebas Neue. Western button labels are typed in Title Case.
-  Heading tracking is 0. `src/fonts/Roadstore.ttf` stays in the repo unused; it is
-  still the personal-use demo, and going back to Roadstore still needs the $45
-  license first. The 9 Nov notes below are history.
+  Heading tracking is 0. Dan, 28 Nov: "Font: Rye is the winner", so the font is
+  settled and the unused personal-use `src/fonts/Roadstore.ttf` left the repo on
+  30 Nov. The 9 Nov notes below are history.
 - **Amended 9 Nov 2026 (row 16):** Roadstore replaces Rye behind
   `--font-western`, loaded with next/font/local from `src/fonts/Roadstore.ttf`,
   and now sets public page headings (h1/h2 inside `main#main`) and western

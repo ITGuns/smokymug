@@ -13,8 +13,9 @@ export const CONTENT_TAG = "content";
 /** Part of the content cache keys in this file. The live site keeps cached content across deploys until an
  *  Admin save (or a Vercel Data Cache purge). When prod data is changed outside Admin, bump this
  *  in the same push so the new deployment reads fresh rows.
- *  2026-11-25: Dan's SpotOn loyalty link; gift card and email-list links emptied. */
-export const CONTENT_CACHE_VERSION = "2026-11-25";
+ *  2026-11-25: Dan's SpotOn loyalty link; gift card and email-list links emptied.
+ *  2026-11-30: gift card links, newsletter link and the home "pit" line (Dan, 28 Nov). */
+export const CONTENT_CACHE_VERSION = "2026-11-30";
 
 /** Uncached reads (admin) */
 export async function readRestaurant(): Promise<RestaurantInfo> {

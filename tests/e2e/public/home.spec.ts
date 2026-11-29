@@ -37,18 +37,27 @@ test.describe("Homepage", () => {
     await expect(banner.getByRole("link", { name: /^Email / })).toHaveAttribute("href", "mailto:thesmokymug@gmail.com");
 
     // Dan, 16 Nov: the intro headline reads in three lines
-    for (const heading of ["All Day Craft Tex Mex & BBQ Kitchen", "Best authentic wood-fired smokehouse in Richmond.", "Signature plates", "Hours", "Catering & events", "Gallery", "Loyalty", "Visit us in Brookland Park."]) {
+    for (const heading of ["All Day Craft Tex Mex & BBQ Kitchen", "Best authentic wood-fired smokehouse in Richmond.", "Signature plates", "Hours", "Catering & events", "Gallery", "Gift cards & loyalty", "Visit us in Brookland Park."]) {
       const h = page.locator("main").getByRole("heading", { name: heading, exact: true });
       await h.scrollIntoViewIfNeeded();
       await expect(h).toBeVisible();
     }
     await expect(page.getByRole("link", { name: /Hatch Chile Mac n Cheese/ })).toBeVisible();
     await expect(page.locator("footer")).toContainText("Tue–Thu");
-    // Dan, 24 Nov: loyalty is his SpotOn link; gift card links are still coming, so those buttons are hidden
-    await expect(page.locator("footer").getByRole("link", { name: /^Loyalty/ })).toHaveAttribute("href", "https://l.spoton.com/XGR6MV");
-    await expect(page.locator("main").getByRole("link", { name: /Join Loyalty/ })).toHaveAttribute("href", "https://l.spoton.com/XGR6MV");
-    await expect(page.getByRole("link", { name: /Gift Card/i })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: /Email List/i })).toHaveCount(0);
+    // Dan, 24 Nov: loyalty is his SpotOn link. 28 Nov: gift card links, his loyalty line, and a newsletter card on the same sign-up
+    const main = page.locator("main"), footer = page.locator("footer");
+    await expect(footer.getByRole("link", { name: /^Loyalty/ })).toHaveAttribute("href", "https://l.spoton.com/XGR6MV");
+    await expect(main.getByRole("link", { name: /Join Loyalty/ })).toHaveAttribute("href", "https://l.spoton.com/XGR6MV");
+    await expect(main.getByText("Earn points for every dollar spent. Use points for free deliciousness.")).toBeVisible();
+    await expect(main.getByRole("link", { name: /Buy a Gift Card/ })).toHaveAttribute("href", "https://smokymug.shop.securetree.com/egift-card");
+    await expect(main.getByRole("link", { name: /Check Gift Card Balance/ })).toHaveAttribute("href", "https://lookup.app.securetree.com/lookup/smokymug");
+    await expect(main.getByRole("link", { name: /Get our Newsletter/ })).toHaveAttribute("href", "https://l.spoton.com/XGR6MV");
+    await expect(footer.getByRole("link", { name: /^Gift Cards/ })).toHaveAttribute("href", "https://smokymug.shop.securetree.com/egift-card");
+    await expect(footer.getByRole("link", { name: /^Newsletter/ })).toHaveAttribute("href", "https://l.spoton.com/XGR6MV");
+    await expect(page.locator('a[href*="toasttab"]')).toHaveCount(0);
+    // Dan, 28 Nov: the pit line no longer claims barbecue Tue-Sun
+    await expect(main.getByText("Served Tue - Sun through various services.").first()).toBeVisible();
+    await expect(page.getByText("Texas craft barbecue Tue-Sun")).toHaveCount(0);
     await expect(page.locator("footer").getByRole("link", { name: "Instagram" }).first()).toHaveAttribute("href", "https://www.instagram.com/thesmokymug");
     await expect(page.locator('iframe[title^="Map showing"]')).toBeVisible();
   });

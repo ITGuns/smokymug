@@ -82,10 +82,20 @@ describe("old Squarespace addresses", () => {
 describe("gift cards and loyalty links", () => {
   it("seed carries Dan's SpotOn loyalty link and no Toast links", () => {
     expect(RESTAURANT.loyaltyUrl).toBe("https://l.spoton.com/XGR6MV");
-    expect(RESTAURANT.giftCardUrl).toBeNull();
-    expect(RESTAURANT.giftCardBalanceUrl).toBeNull();
-    expect(RESTAURANT.marketingSignupUrl).toBeNull();
     expect(JSON.stringify(RESTAURANT)).not.toContain("toasttab");
+  });
+
+  // Dan, 28 Nov: his gift card links, and the newsletter card on the loyalty sign-up
+  it("seed carries the 28 Nov gift card links and the newsletter link", () => {
+    expect(RESTAURANT.giftCardUrl).toBe("https://smokymug.shop.securetree.com/egift-card");
+    expect(RESTAURANT.giftCardBalanceUrl).toBe("https://lookup.app.securetree.com/lookup/smokymug");
+    expect(RESTAURANT.marketingSignupUrl).toBe(RESTAURANT.loyaltyUrl);
+    expect(programsHeading(RESTAURANT)).toBe("Gift cards & loyalty");
+  });
+
+  it("the home pit line is Dan's 28 Nov wording, without the Tue-Sun barbecue claim", () => {
+    expect(RESTAURANT.bbqSummary).toBe("Brisket, ribs, pulled pork; tacos, nachos, sandwiches; rotating Tex-Mex menu. Served Tue - Sun through various services.");
+    expect(RESTAURANT.bbqSummary.length).toBeLessThanOrEqual(300);
   });
 
   it("the section heading names only what is linked", () => {

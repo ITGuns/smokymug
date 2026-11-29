@@ -109,7 +109,7 @@ export function Footer({
             {r.marketingSignupUrl && (
               <li>
                 <a href={r.marketingSignupUrl} target="_blank" rel="noopener noreferrer" className="text-[15px] text-cream-100/85 transition hover:text-ember-300">
-                  Email List
+                  Newsletter
                   <NewTabCue />
                 </a>
               </li>
@@ -143,9 +143,14 @@ export function Footer({
         <span>
           © {year} {r.name}. {r.neighborhood?.split("(")[0].trim()}, Richmond, VA.
         </span>
-        <Link href="/admin" className="hover:text-cream-100/80">
-          Staff login
-        </Link>
+        <span className="flex items-center gap-5">
+          <Link href="/privacy" className="hover:text-cream-100/80">
+            Privacy
+          </Link>
+          <Link href="/admin" className="hover:text-cream-100/80">
+            Staff login
+          </Link>
+        </span>
       </div>
     </footer>
   );

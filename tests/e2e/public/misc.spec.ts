@@ -37,6 +37,17 @@ test.describe("Other public pages & routes", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
   });
 
+  // Dan, 28 Nov: "Want a simple privacy page? ... Yes please."
+  test("privacy page is linked from the footer and names the services the site uses", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("footer").getByRole("link", { name: "Privacy" }).click();
+    await expect(page).toHaveURL(/\/privacy$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Privacy." })).toBeVisible();
+    const main = page.locator("main");
+    for (const text of ["Google Analytics", "SpotOn", "SecureTree", "does not take card payments"]) await expect(main.getByText(text).first()).toBeVisible();
+    await expect(main.getByRole("link", { name: "thesmokymug@gmail.com" })).toHaveAttribute("href", "mailto:thesmokymug@gmail.com");
+  });
+
   test("404, sitemap, robots, favicon, uploads and admin guard", async ({ request, page }) => {
     const nf = await request.get("/this-page-does-not-exist");
     expect(nf.status()).toBe(404);
@@ -51,7 +62,7 @@ test.describe("Other public pages & routes", () => {
     }
 
     const sitemap = await (await request.get("/sitemap.xml")).text();
-    for (const p of ["/menu", "/menus", "/book", "/catering", "/contact", "/gallery"]) expect(sitemap).toContain(p);
+    for (const p of ["/menu", "/menus", "/book", "/catering", "/contact", "/gallery", "/privacy"]) expect(sitemap).toContain(p);
     // Phase 2: the ordering pages stay out of the static sitemap (they 404 while off)
     expect(sitemap).not.toContain("/menus/");
     const robots = await (await request.get("/robots.txt")).text();
