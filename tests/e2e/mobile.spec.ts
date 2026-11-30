@@ -123,6 +123,9 @@ test.describe("Mobile layout", () => {
     await expect(page.locator("aside")).toBeHidden();
     // Scoped to main: the header's animation pause toggle is also a button[aria-pressed]
     const enabledDay = page.locator("main button[aria-pressed]:not([disabled])").first();
+    // On the last day of a month nothing bookable is left in the month shown (CI failed on 30 Nov): step forward, as the other booking tests do
+    await expect(page.getByRole("button", { name: "Next month" })).toBeVisible();
+    if (!(await enabledDay.isVisible())) await page.getByRole("button", { name: "Next month" }).click();
     const box = await enabledDay.boundingBox();
     expect(box!.width).toBeGreaterThanOrEqual(38);
     await enabledDay.click();

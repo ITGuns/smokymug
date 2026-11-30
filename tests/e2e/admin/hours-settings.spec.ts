@@ -87,6 +87,9 @@ test.describe("Admin hours & settings", () => {
     const pub2 = await browser.newPage();
     await pub2.goto("/book");
     // Scoped to main: the header's animation pause toggle is also a button[aria-pressed]
+    // Last day of a month: nothing bookable is left in the month shown, so step forward first
+    await expect(pub2.getByRole("button", { name: "Next month" })).toBeVisible();
+    if (!(await pub2.locator("main button[aria-pressed]:not([disabled])").first().isVisible())) await pub2.getByRole("button", { name: "Next month" }).click();
     await pub2.locator("main button[aria-pressed]:not([disabled])").first().click();
     await expect(pub2.getByRole("heading", { name: "How many guests?" })).toBeVisible();
     await expect(pub2.locator("main button[aria-pressed]")).toHaveCount(8);
