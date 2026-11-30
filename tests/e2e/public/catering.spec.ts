@@ -11,6 +11,10 @@ test.describe("Catering", () => {
   test("page shows real catering content and the inquiry form stores a lead", async ({ page }) => {
     await page.goto("/catering");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Catering");
+    // 1 Dec: this season's holiday preorder is on Dan's Squarespace page
+    const holiday = page.locator("section").first().getByRole("link", { name: /Holiday Preorders/ });
+    await expect(holiday).toHaveAttribute("href", "https://smokymug.squarespace.com/holiday");
+    await expect(holiday).toHaveAttribute("target", "_blank");
     await expect(page.getByText("Superbowl wings, Thanksgiving turkeys, Christmas pork butts")).toBeVisible();
     await expect(page.getByText("Restaurant rental for events")).toBeVisible();
 

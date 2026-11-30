@@ -12,7 +12,7 @@ import { CATERING } from "@/db/seed-data/restaurant";
 import { getCateringPackages } from "@/lib/data/catering";
 import { readOrderingSettings } from "@/lib/data/ordering";
 import { getRestaurant } from "@/lib/data/restaurant";
-import { EXPRESS_PATH } from "@/lib/ordering-menus";
+import { EXPRESS_PATH, HOLIDAY_EXTERNAL_URL } from "@/lib/ordering-menus";
 import { getSiteChrome } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -55,6 +55,8 @@ export default async function CateringPage() {
                 Order Express Catering Now
               </ButtonLink>
             )}
+            {/* 1 Dec: this season's holiday preorder lives on Dan's Squarespace page (opens a new tab) */}
+            <ButtonLink href={HOLIDAY_EXTERNAL_URL} size="lg" variant="light" arrow>Holiday Preorders</ButtonLink>
             <ButtonLink href="#services" size="lg" variant="dark">See Services</ButtonLink>
           </div>
         </div>

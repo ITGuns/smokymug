@@ -11,6 +11,11 @@ export type OrderingSwitches = { expressOn: boolean; holidayOn: boolean };
 
 export const EXPRESS_PATH = "/menus/express-catering";
 export const HOLIDAY_PATH = "/menus/holiday-preorders";
+/** Guns, 1 Dec 2026: Dan runs this season's holiday preorder on his Squarespace site (his 28 Nov
+ *  note: "Might make sense for me to just run this via squarespace so as not to rush it"), so the
+ *  catering page links out to it. Remove this link when that page closes, or when the built-in
+ *  Holiday Preorders page (Admin, Menu, Ordering) takes over. */
+export const HOLIDAY_EXTERNAL_URL = "https://smokymug.squarespace.com/holiday";
 
 export function orderingMenus(s: OrderingSwitches): { label: string; href: string }[] {
   return [

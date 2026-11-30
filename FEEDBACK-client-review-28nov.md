@@ -21,3 +21,7 @@ Dan's words are quoted as sent in his 28 Nov email ("Answers and for Monday - / 
 - Dan: read the privacy page and the newsletter card's body line; delegate access or the switch call.
 - Pol and Genrou: the launch hour and his time-zone question (row 3), the holiday preorder answer (row 9).
 - At the switch (unchanged from 24 Nov): add the domain in Vercel, change the GoDaddy A and CNAME records, set `NEXT_PUBLIC_SITE_URL` to `https://www.smokymug.com`, redeploy, then check GA4 Realtime shows the visit.
+
+## After the switch (1 Dec Philippine time, 30 Nov US Eastern)
+- The site went live on `www.smokymug.com` (GoDaddy: A `@` to Vercel, CNAME `www` to Vercel; `smokymug.com` redirects to `www`). `NEXT_PUBLIC_SITE_URL` in Vercel is `https://www.smokymug.com`, so canonical tags, the sitemap and robots.txt use the real domain, and GA4 now runs there.
+- Guns, 1 Dec: a "Holiday Preorders" button in the catering page banner opens Dan's Squarespace page, `https://smokymug.squarespace.com/holiday`, in a new tab (row 9: he runs this season's preorder there). Code: `HOLIDAY_EXTERNAL_URL` in src/lib/ordering-menus.ts, (site)/catering/page.tsx. **Known at push time: that address answered 404** (the Squarespace site is up, the page is not published or has another address); pushed at Guns's instruction. Confirm the address with Dan, and remove the button when the preorder closes. `/holiday` on the new site still goes to /catering and the Menus page tile is still unlinked.
