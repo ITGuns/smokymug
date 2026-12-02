@@ -62,7 +62,8 @@ export function useFocusTrap(active: boolean, containerRef: RefObject<HTMLElemen
       clearTimeout(t);
       stack.splice(stack.indexOf(token), 1);
       if (!stack.length) document.body.style.overflow = "";
-      lastFocused?.focus?.();
+      // preventScroll: the page is where the visitor left it; handing focus back must not move it.
+      lastFocused?.focus?.({ preventScroll: true });
     };
   }, [active, containerRef]);
 }

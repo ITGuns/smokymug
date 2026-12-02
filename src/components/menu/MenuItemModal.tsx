@@ -64,8 +64,8 @@ export function MenuItemModal({
             <div className="overflow-y-auto">
               {item.image ? (
                 <div className="relative aspect-[16/10] w-full bg-charcoal-800">
+                  {/* No scrim over the photo: the owner saw it as a tint on the food (2 Dec). The close button carries its own dark disc. */}
                   <Image src={item.image} alt={item.imageAlt ?? item.name} fill sizes="(min-width: 640px) 672px, 100vw" className="object-cover" priority />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal-950/50 to-transparent" />
                 </div>
               ) : (
                 <div className="grain relative flex h-28 items-end bg-charcoal-900 px-6 pb-4 sm:h-32 sm:px-8">

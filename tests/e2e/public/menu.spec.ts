@@ -40,6 +40,40 @@ test.describe("Menu", () => {
     await expect(page).not.toHaveURL(/item=/);
   });
 
+  test("opening and closing a dish leaves the page where the visitor was", async ({ page }) => {
+    await page.goto("/menu");
+    const row = page.locator("main button[aria-haspopup='dialog']").nth(6);
+    await row.scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 150);
+    await page.waitForTimeout(600);
+    const before = await page.evaluate(() => Math.round(window.scrollY));
+    expect(before).toBeGreaterThan(300);
+
+    await row.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(page).toHaveURL(/item=/);
+    // Long enough for a background page request to come back and move the page, as it did before 2 Dec.
+    await page.waitForTimeout(2500);
+    expect(Math.abs((await page.evaluate(() => Math.round(window.scrollY))) - before)).toBeLessThanOrEqual(2);
+
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page).not.toHaveURL(/item=/);
+    await page.waitForTimeout(2500);
+    expect(Math.abs((await page.evaluate(() => Math.round(window.scrollY))) - before)).toBeLessThanOrEqual(2);
+  });
+
+  test("the dish popup shows its photo with nothing laid over it", async ({ page }) => {
+    await page.goto("/menu");
+    const withPhoto = page.locator("main button[aria-haspopup='dialog']").filter({ has: page.locator("img") }).first();
+    test.skip((await withPhoto.count()) === 0, "no menu row has a photo");
+    await withPhoto.click();
+    const frame = page.getByRole("dialog").locator("img").first().locator("xpath=..");
+    await expect(frame.locator("img")).toBeVisible();
+    await expect(frame.locator(":scope > *")).toHaveCount(1);
+  });
+
   test("deep links open the item directly", async ({ page }) => {
     await page.goto("/menu?item=brisket-taco");
     await expect(page.getByRole("dialog").getByRole("heading", { name: "Brisket Taco" })).toBeVisible();

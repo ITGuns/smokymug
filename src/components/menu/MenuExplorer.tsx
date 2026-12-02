@@ -2,7 +2,6 @@
 
 import { ChevronDown, ListFilter, Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { AvailabilityInfo } from "@/lib/availability";
 import type { CategoryNode, ItemNode } from "@/lib/data/menu";
@@ -29,10 +28,6 @@ export function MenuExplorer({
   initialItem?: string;
   orderUrl?: string | null;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
   const allItems = useMemo(() => categories.flatMap((c) => c.sections.flatMap((s) => s.items)), [categories]);
   const itemBySlug = useMemo(() => new Map(allItems.map((i) => [i.slug, i])), [allItems]);
 
@@ -54,16 +49,20 @@ export function MenuExplorer({
   const totalMatches = filtered.reduce((n, c) => n + c.itemCount, 0);
   const openItem: ItemNode | null = openSlug ? (itemBySlug.get(openSlug) ?? null) : null;
 
-  const syncUrl = useCallback(
-    (next: { category?: string; item?: string | null }) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (next.category !== undefined) params.set("category", next.category);
-      if (next.item === null) params.delete("item");
-      else if (next.item) params.set("item", next.item);
-      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-    },
-    [router, pathname, searchParams],
-  );
+  // The address bar follows the open category and dish so links can be shared, but
+  // it is only a record: nothing on the server changes. history.replaceState keeps
+  // it that way. router.replace re-requested the page from the server, and when the
+  // answer arrived Next focused the top of the page, which threw the visitor back to
+  // the start of the menu behind the open popup (owner report, 2 Dec).
+  const syncUrl = useCallback((next: { category?: string; item?: string | null }) => {
+    const params = new URLSearchParams(window.location.search);
+    if (next.category !== undefined) params.set("category", next.category);
+    if (next.item === null) params.delete("item");
+    else if (next.item) params.set("item", next.item);
+    const query = params.toString();
+    // null state: Next's own wrapper around replaceState then keeps its router (usePathname, useSearchParams) in step.
+    window.history.replaceState(null, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
+  }, []);
 
   const selectCategory = (slug: string) => {
     setActive(slug);
