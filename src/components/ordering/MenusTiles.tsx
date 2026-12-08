@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { NewTabCue } from "@/components/ui/NewTabCue";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 
@@ -20,6 +21,8 @@ export type MenuTile = {
   /** Stacked words (the ALL DAY tile's six meals). */
   list?: string[];
   href: string | null;
+  /** The link leaves the site: plain anchor, new tab, with the screen-reader cue in the description. */
+  external?: boolean;
   image: string;
   position?: string;
 };
@@ -78,6 +81,7 @@ function Tile({ tile, className, priority }: { tile: MenuTile; className?: strin
             </ul>
           )}
           {tile.subtitle && <p className="max-w-md text-[1.0625rem] leading-relaxed">{tile.subtitle}</p>}
+          {linked && tile.external && <NewTabCue />}
         </div>
         {linked && (
           <span aria-hidden className="mt-5 font-label text-lg tracking-[0.2em] text-ember-300 transition-transform duration-300 ease-out-expo group-hover:translate-x-1">
@@ -88,6 +92,12 @@ function Tile({ tile, className, priority }: { tile: MenuTile; className?: strin
     </>
   );
   const shell = cn("group relative isolate flex h-full flex-col overflow-hidden rounded-2xl bg-charcoal-900 text-cream-50", className);
+  if (linked && tile.external)
+    return (
+      <a href={tile.href!} target="_blank" rel="noopener noreferrer" aria-labelledby={titleId} aria-describedby={descId} className={cn(shell, "focus-visible:outline-offset-4")} data-tile={tile.id}>
+        {body}
+      </a>
+    );
   return linked ? (
     <Link href={tile.href!} aria-labelledby={titleId} aria-describedby={descId} className={cn(shell, "focus-visible:outline-offset-4")} data-tile={tile.id}>
       {body}

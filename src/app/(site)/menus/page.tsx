@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { MenusTiles } from "@/components/ordering/MenusTiles";
 import { HOLIDAY_OFF_TEXT, readOrderingSettings } from "@/lib/data/ordering";
-import { EXPRESS_PATH, HOLIDAY_PATH } from "@/lib/ordering-menus";
+import { EXPRESS_PATH, HOLIDAY_EXTERNAL_URL, HOLIDAY_PATH } from "@/lib/ordering-menus";
 import { getSiteChrome } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -56,9 +56,11 @@ export default async function MenusPage() {
               {
                 id: "holiday",
                 title: ["HOLIDAY", "PREORDERS"],
-                subtitle: s.holidaySubtitle || (s.holidayOn ? undefined : HOLIDAY_OFF_TEXT),
-                // "Link needs toggle (on/off)": while off the tile stays, unlinked
-                href: s.holidayOn ? HOLIDAY_PATH : null,
+                subtitle: s.holidaySubtitle || (s.holidayOn || HOLIDAY_EXTERNAL_URL ? undefined : HOLIDAY_OFF_TEXT),
+                // "Link needs toggle (on/off)": on = the built-in page. Off = this season's outside
+                // preorder page in a new tab if there is one (Dan, Dec 2026), else the tile stays, unlinked.
+                href: s.holidayOn ? HOLIDAY_PATH : HOLIDAY_EXTERNAL_URL,
+                external: !s.holidayOn && HOLIDAY_EXTERNAL_URL !== null,
                 image: s.tiles.holiday,
                 position: "50% 50%",
               },

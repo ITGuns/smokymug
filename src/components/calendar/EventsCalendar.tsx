@@ -281,7 +281,9 @@ export function EventsCalendar({
                 const base = cn(
                   "relative flex aspect-square flex-col items-start justify-between rounded-xl border p-2 text-[14px] sm:p-2.5",
                   !cell.inMonth
-                    ? "border-transparent text-charcoal-500/40"
+                    ? // 85%: the neighbouring months' day numbers stay quieter than the teal ones but clear 4.5:1
+                      // on cream (40% was 1.9:1; axe failed it in CI the first month that began mid-week, Dec 2026).
+                      "border-transparent text-charcoal-500/85"
                     : lit
                       ? "border-ember-500/50 bg-ember-600/10 text-charcoal-900"
                       : "border-charcoal-900/8 bg-cream-50 text-charcoal-900",

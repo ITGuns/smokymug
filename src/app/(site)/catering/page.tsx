@@ -56,7 +56,7 @@ export default async function CateringPage() {
               </ButtonLink>
             )}
             {/* 1 Dec: this season's holiday preorder lives on Dan's Squarespace page (opens a new tab) */}
-            <ButtonLink href={HOLIDAY_EXTERNAL_URL} size="lg" variant="light" arrow>Holiday Preorders</ButtonLink>
+            {HOLIDAY_EXTERNAL_URL && <ButtonLink href={HOLIDAY_EXTERNAL_URL} size="lg" variant="light" arrow>Holiday Preorders</ButtonLink>}
             <ButtonLink href="#services" size="lg" variant="dark">See Services</ButtonLink>
           </div>
         </div>

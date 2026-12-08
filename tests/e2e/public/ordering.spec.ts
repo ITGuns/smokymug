@@ -4,6 +4,7 @@ import { closePool, QA, query } from "../helpers/db";
 import { addDays, todayInZone } from "../helpers/dates";
 import { cleanupOrdering, freshClient, holidayWindow, insertOrderItem, linesFor, requestsFor, resetOrdering, rewriteNextSubmit, setOrdering } from "../helpers/ordering";
 import { RESTAURANT } from "../../../src/db/seed-data/restaurant";
+import { HOLIDAY_EXTERNAL_URL } from "../../../src/lib/ordering-menus";
 
 /**
  * Phase 2 order requests (docs/phase2-ordering-spec.md 7.2, public half): the
@@ -73,12 +74,20 @@ test("both switches off: tiles, links, Explore Menu, 404s and no CA01 button", a
   const express = page.getByRole("link", { name: "EXPRESS CATERING" });
   await expect(express).toHaveAttribute("href", "/catering");
   await expect(express).toContainText("Breakfast burrito packs. Sandwich Packs. Taco Bars");
-  // Holiday off: the tile stays, unlinked, with the off line
-  await expect(page.getByRole("link", { name: "HOLIDAY PREORDERS" })).toHaveCount(0);
+  // Holiday off: the tile stays. While this season's preorder runs on Dan's outside page (Dec 2026)
+  // the tile opens that page in a new tab; with no outside page it is unlinked and shows the off line.
   const holidayTile = page.locator('[data-tile="holiday"]');
   await expect(holidayTile).toContainText("HOLIDAY PREORDERS");
-  await expect(holidayTile).toContainText("Not taking holiday preorders right now.");
-  expect(await holidayTile.evaluate((el) => el.tagName)).toBe("DIV");
+  if (HOLIDAY_EXTERNAL_URL) {
+    const holidayLink = page.getByRole("link", { name: "HOLIDAY PREORDERS" });
+    await expect(holidayLink).toHaveAttribute("href", HOLIDAY_EXTERNAL_URL);
+    await expect(holidayLink).toHaveAttribute("target", "_blank");
+    await expect(holidayTile).not.toContainText("Not taking holiday preorders right now.");
+  } else {
+    await expect(page.getByRole("link", { name: "HOLIDAY PREORDERS" })).toHaveCount(0);
+    await expect(holidayTile).toContainText("Not taking holiday preorders right now.");
+    expect(await holidayTile.evaluate((el) => el.tagName)).toBe("DIV");
+  }
 
   // NW03-3: header and footer "Menus" land here; Dan, 16 Nov: every Order Now opens the SpotOn link
   await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Menus" })).toHaveAttribute("aria-current", "page");
