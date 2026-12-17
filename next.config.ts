@@ -3,13 +3,14 @@ import type { NextConfig } from "next";
 // Conservative CSP: inline script/style stay allowed (Next runtime + Tailwind),
 // but foreign scripts, frames and form targets are locked out. unsafe-eval is dev-only (HMR).
 // 25 Nov 2026: Google Analytics 4 and SpotOn hosts added (same list as src/lib/csp.ts, which a unit test compares).
+// 18 Dec 2026: the Gemfield panel visit counter (gemfielddashboard.vercel.app) added to script-src and connect-src.
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com`,
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com https://gemfielddashboard.vercel.app`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://images.squarespace-cdn.com https://static1.squarespace.com http://static1.squarespace.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://*.spoton.com",
+  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://*.spoton.com https://gemfielddashboard.vercel.app",
   "frame-src https://maps.google.com https://www.google.com https://*.spoton.com",
   "object-src 'none'",
   "base-uri 'self'",

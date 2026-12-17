@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { Analytics } from "@/components/site/Analytics";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -54,6 +55,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <MobileCta phoneHref={phoneHref} />
       <RestaurantJsonLd restaurant={restaurant} hours={hours} />
       <Analytics />
+      {/* 18 Dec 2026: Gemfield panel visit counter. First-party, no cookies; stores path, referrer host and time.
+          The key is a public site id, not a secret. Public pages only (admin has its own layout). */}
+      <Script src="https://gemfielddashboard.vercel.app/b.js" data-key="nIVpSa_nH9JZbRozH4HUtGXSAy7ut_6I" strategy="afterInteractive" />
     </MotionProvider>
   );
 }
